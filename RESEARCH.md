@@ -1,6 +1,6 @@
 # Technical research
 
-Reviewed December 27, 2026. “Verified” below means supported by official documentation or directly observed in the current workspace. Account eligibility, real inference, and the Android build are still untested.
+Reviewed December 27, 2026. “Verified” below means supported by official documentation or directly observed in the current workspace. The private-repository conclusion records the initial investigation. Archivo is now public and MIT-licensed, so the first prototype tests the documented open-source route. Account eligibility and real inference still require a live phone test.
 
 ## 1. Sign in with ChatGPT and inference eligibility
 

@@ -2,7 +2,9 @@
 
 ## 0. Architecture review
 
-Review the four planning documents. Confirm that the private repository stays the default and that the small separately billed inference test and one Worker are acceptable. If using only Plus is essential, confirm SIWC eligibility before attempting that route. Approval is required before app code, deployment, or paid inference.
+The owner approved the MIT license and the Plus proof of concept after making the repository public. Test the direct subscription route first. Keep the private API route below as a fallback for a separate decision.
+
+The approval covers the debug APK and live Plus test. Confirm the account and model’s actual access on the owner’s phone before proceeding to archive features.
 
 **Acceptance criteria**
 
@@ -11,12 +13,12 @@ Review the four planning documents. Confirm that the private repository stays th
 
 ## 1. Android image-classification proof of concept
 
-Build a minimal debug APK with a test image picker or bundled fixture and a result view. For the proposed private route, pair the APK with one Worker using a user-provisioned token. The Worker authenticates to the OpenAI Responses API with its restricted project key. If SIWC has been confirmed instead, use the documented OpenAI OAuth flow on the phone and require the separate plan-use consent before calling Responses. Defer the archive, share receiver, and library UI until this proof works.
+Build a minimal debug APK with a bundled fixture, an image picker, and a result view. Use the documented OpenAI OAuth flow on the phone and require separate plan-use consent before calling Responses. Defer the archive, share receiver, and library UI until this proof works.
 
 **Acceptance criteria**
 
 - Build a debug APK with the pinned SDK and Gradle wrapper, preferably in Codex Cloud. Run host-side tests for request mapping, parsing and failure handling. If Cloud lacks prerequisites, record the exact blocker and verify the same build on the Mac.
-- On the physical phone, complete the supported authentication for the selected route. For the Worker, an invalid pairing token returns an authorization error before inference. For SIWC, sign-in without plan consent performs no inference, and the consented token carries the required grant.
+- On the physical phone, complete browser sign-in. Sign-in without plan consent performs no inference, and the consented token carries the required grant.
 - Submit the actual synthetic screenshot as an image. Receive a completed response that conforms to the strict schema, returns `music` and the expected track and artist, and shows the parsed fields on the device. Run a second image with missing evidence and verify the relevant entity field is null.
 - Record success, observed latency, model, and API token use where available. Exercise refusal, malformed output, and quota errors with controlled test responses. For SIWC, verify browser return, session renewal and revocation on the phone. Keep credentials and real archive content out of fixtures, output logs, and GitHub.
 - If strict image classification fails on the SIWC route, record the failed gate and return for a decision before moving to separately billed inference.
