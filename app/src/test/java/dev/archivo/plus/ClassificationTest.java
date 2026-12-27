@@ -12,7 +12,7 @@ import static org.junit.Assert.assertTrue;
 
 public class ClassificationTest {
     @Test public void requestUsesImageStrictSchemaAndPlanFlags() throws Exception {
-        JSONObject request = OpenAi.classificationRequest("fixture-model", new byte[] {1, 2, 3});
+        JSONObject request = OpenAi.classificationRequest("fixture-model", null, new byte[] {1, 2, 3});
         assertTrue(request.getBoolean("stream"));
         assertFalse(request.getBoolean("store"));
         assertFalse(request.has("max_output_tokens"));
@@ -20,6 +20,14 @@ public class ClassificationTest {
         JSONObject image = request.getJSONArray("input").getJSONObject(0).getJSONArray("content").getJSONObject(1);
         assertEquals("input_image", image.getString("type"));
         assertEquals("data:image/jpeg;base64,AQID", image.getString("image_url"));
+    }
+
+    @Test public void textCaptureUsesTheSameSchemaWithoutAnImage() throws Exception {
+        JSONObject request = OpenAi.classificationRequest("fixture-model", "Explore coastal birds", null);
+        var content = request.getJSONArray("input").getJSONObject(0).getJSONArray("content");
+        assertEquals(1, content.length());
+        assertEquals("Explore coastal birds", content.getJSONObject(0).getString("text"));
+        assertTrue(request.getJSONObject("text").getJSONObject("format").getBoolean("strict"));
     }
 
     @Test public void acceptsCompletedSchemaResultAndNullableEntities() throws Exception {

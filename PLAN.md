@@ -25,6 +25,8 @@ Build a minimal debug APK with a bundled fixture, an image picker, and a result 
 
 ## 2. Local capture and storage
 
+The owner confirmed the Plus proof of concept worked on their phone. The library build now implements local capture and optional background classification. Physical-device acceptance still covers the share flow, offline persistence, and returning to a categorized item.
+
 Add the share entry point, note capture, Room, and image file storage. Connect the validated classification path as optional background enrichment.
 
 **Acceptance criteria**

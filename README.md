@@ -16,14 +16,15 @@ Archivo is for one person on one Android phone. Sync, sharing with other people,
 
 ## Status
 
-The MIT-licensed Android proof of concept uses OpenAI’s documented open-source Sign in with ChatGPT flow. It requires Android 11 or later. It runs directly on the phone and asks for separate permission to use your ChatGPT plan. Your account’s live image-and-schema test is still required.
+The original Android proof of concept successfully classified a test screenshot with the owner’s ChatGPT Plus account. The current Android build adds the local library and works on Android 11 or later.
 
-## Test the Plus connection
+## Use the library
 
-1. Install the debug APK, open Archivo, and tap **Sign in with ChatGPT**. Use your Plus account and approve ChatGPT plan usage in the browser. Return to Archivo when instructed.
-2. Tap **Load ChatGPT models**, then select an image-capable model. Keep the included fictional screenshot selected.
-3. Tap **Classify image**. A successful test produces the `music` category, the track **Paper Satellites**, and the artist **The Lantern Maps**. Take a note of the model selected and any displayed error if the request does not complete.
-4. To test a different image, choose it in Archivo and review the preview before sending it. Tap **Disconnect this session** to clear the session and request revocation.
+1. Open Archivo to browse the library. Tap **New note**, or use Android’s **Share → Archivo** when viewing a screenshot, image, link, or text.
+2. To enable AI titles and categories, open **Settings**, connect ChatGPT if needed, choose an image-capable model, and enable **Automatically classify new captures**. A saved item can also be queued individually from its detail view.
+3. Search the library or filter it by category. Tap an item to view its original content and edit the title or category.
+
+Metadata, original text, and URLs live in a Room database in Archivo’s private Android storage. Original images are copied byte for byte into private files. The library saves offline. When classification is enabled, Archivo sends capture text or a resized image copy to OpenAI and saves the result on your phone. Android backup and device transfer are excluded for the archive. Uninstalling Archivo or clearing its app data deletes the local library.
 
 Build from source with JDK 17 or later and Android SDK 35 installed.
 
